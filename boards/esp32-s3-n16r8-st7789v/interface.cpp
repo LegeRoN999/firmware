@@ -48,7 +48,7 @@ void _post_setup_gpio() {
     // CYD28_TouchR::begin() with no arguments uses software SPI mode on the defined GPIO pins
     //if (!hal_touch_init(touchCfg(), 0, TFT_MOSI == CYD28_TouchR_MOSI)) {
     //Serial.println("Touchscreen initialization failed!");
-    }
+    //}
 }
 
 void _setBrightness(uint8_t brightval) { hal_bright_set(TFT_BL, brightval); }

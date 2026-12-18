@@ -54,16 +54,28 @@ void _post_setup_gpio() {
 void _setBrightness(uint8_t brightval) { hal_bright_set(TFT_BL, brightval); }
 
 void InputHandler(void) {
-    static unsigned long lastTouch = 0;
-    if (millis() - lastTouch > 200 || LongPress) {
-        BruceTouchPoint t;
-        if (hal_touch_read(touchCfg(), t)) {
-            lastTouch = millis();
-            hal_touch_apply(t);
-        }
-    }
-}
+  static unsigned long lastPress = 0;
+  if (millis() - lastPress < 250) return;
 
+  int val = analogRead(4); // пин GPIO 4, резистор 8 кОм
+
+  if (val < 300) {
+    SelPress = true;   // Центр (если замыкает на 0 В)
+    lastPress = millis();
+  } else if (val >= 350 && val < 1000) {
+    NextPress = true;  // Вниз (~588)
+    lastPress = millis();
+  } else if (val >= 1400 && val < 2100) {
+    SelPress = true;   // Выбор / 4-е направление (~1777)
+    lastPress = millis();
+  } else if (val >= 2200 && val < 2800) {
+    PrevPress = true;  // Вверх (~2545)
+    lastPress = millis();
+  } else if (val >= 2850 && val < 3400) {
+    EscPress = true;   // Влево (~3047)
+    lastPress = millis();
+  }
+}
 void powerOff() {}
 
 void checkReboot() {}

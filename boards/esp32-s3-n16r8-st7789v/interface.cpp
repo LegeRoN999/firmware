@@ -37,8 +37,8 @@ void _setup_gpio() {
     bruceConfigPins.outer_bus = {(gpio_num_t)21, (gpio_num_t)38, (gpio_num_t)18, (gpio_num_t)15};
     bruceConfigPins.PN532_bus = {(gpio_num_t)21, (gpio_num_t)38, (gpio_num_t)18, (gpio_num_t)15};
 
-    pinMode(XPT2046_SPI_CONFIG_CS_GPIO_NUM, OUTPUT);
-    digitalWrite(XPT2046_SPI_CONFIG_CS_GPIO_NUM, HIGH);
+    //pinMode(XPT2046_SPI_CONFIG_CS_GPIO_NUM, OUTPUT);
+    //digitalWrite(XPT2046_SPI_CONFIG_CS_GPIO_NUM, HIGH);
 }
 
 void _post_setup_gpio() {
@@ -46,8 +46,8 @@ void _post_setup_gpio() {
     hal_bright_set(TFT_BL, 100);
     // Use software SPI (GPIO bit-banging) for touch to avoid conflicts with AUX_SPI
     // CYD28_TouchR::begin() with no arguments uses software SPI mode on the defined GPIO pins
-    if (!hal_touch_init(touchCfg(), 0, TFT_MOSI == CYD28_TouchR_MOSI)) {
-        Serial.println("Touchscreen initialization failed!");
+    //if (!hal_touch_init(touchCfg(), 0, TFT_MOSI == CYD28_TouchR_MOSI)) {
+    //Serial.println("Touchscreen initialization failed!");
     }
 }
 

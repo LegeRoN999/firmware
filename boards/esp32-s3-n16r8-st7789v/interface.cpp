@@ -36,7 +36,7 @@ void _setup_gpio() {
     // Board's default/generic SPI bus (used by drivers without their own bus, e.g. RC522-SPI)
     bruceConfigPins.outer_bus = {(gpio_num_t)21, (gpio_num_t)38, (gpio_num_t)18, (gpio_num_t)15};
     //bruceConfigPins.PN532_bus = {(gpio_num_t)21, (gpio_num_t)38, (gpio_num_t)18, (gpio_num_t)15};
-
+bruceConfigPins.NRF24_bus = {(gpio_num_t)21, (gpio_num_t)38, (gpio_num_t)18, (gpio_num_t)15, (gpio_num_t)16};
     //pinMode(XPT2046_SPI_CONFIG_CS_GPIO_NUM, OUTPUT);
     //digitalWrite(XPT2046_SPI_CONFIG_CS_GPIO_NUM, HIGH);
 }
